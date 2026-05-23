@@ -1,0 +1,259 @@
+/**
+ * These arguments were used when this file was generated. They will be automatically applied on subsequent loads
+ * via the GUI or CLI. Run CLI with '--help' for additional information on how to override these arguments.
+ * @cliArgs --device "MSPM0G350X" --part "Default" --package "LQFP-64(PM)" --product "mspm0_sdk@2.09.00.00"
+ * @v2CliArgs --device "MSPM0G3507" --package "LQFP-64(PM)" --product "mspm0_sdk@2.09.00.00"
+ * @versions {"tool":"1.26.0+4407"}
+ */
+
+/**
+ * Import the modules used in this configuration.
+ */
+const ADC12         = scripting.addModule("/ti/driverlib/ADC12", {}, false);
+const ADC121        = ADC12.addInstance();
+const ADC122        = ADC12.addInstance();
+const DAC12         = scripting.addModule("/ti/driverlib/DAC12");
+const GPIO          = scripting.addModule("/ti/driverlib/GPIO", {}, false);
+const GPIO1         = GPIO.addInstance();
+const GPIO2         = GPIO.addInstance();
+const GPIO3         = GPIO.addInstance();
+const GPIO4         = GPIO.addInstance();
+const GPIO5         = GPIO.addInstance();
+const PWM           = scripting.addModule("/ti/driverlib/PWM", {}, false);
+const PWM1          = PWM.addInstance();
+const PWM2          = PWM.addInstance();
+const SPI           = scripting.addModule("/ti/driverlib/SPI", {}, false);
+const SPI1          = SPI.addInstance();
+const SYSCTL        = scripting.addModule("/ti/driverlib/SYSCTL");
+const TIMER         = scripting.addModule("/ti/driverlib/TIMER", {}, false);
+const TIMER1        = TIMER.addInstance();
+const TIMER2        = TIMER.addInstance();
+const TIMER3        = TIMER.addInstance();
+const ProjectConfig = scripting.addModule("/ti/project_config/ProjectConfig");
+
+/**
+ * Write custom configuration values to the imported modules.
+ */
+ADC121.$name                             = "ADC12_0";
+ADC121.trigSrc                           = "DL_ADC12_TRIG_SRC_EVENT";
+ADC121.repeatMode                        = true;
+ADC121.powerDownMode                     = "DL_ADC12_POWER_DOWN_MODE_MANUAL";
+ADC121.configureDMA                      = true;
+ADC121.sampCnt                           = 1;
+ADC121.enabledDMATriggers                = ["DL_ADC12_DMA_MEM0_RESULT_LOADED"];
+ADC121.subChanID                         = 1;
+ADC121.adcMem0trig                       = "DL_ADC12_TRIGGER_MODE_TRIGGER_NEXT";
+ADC121.enabledInterrupts                 = ["DL_ADC12_INTERRUPT_DMA_DONE"];
+ADC121.sampleTime0                       = "62.5 ns";
+ADC121.peripheral.$assign                = "ADC0";
+ADC121.peripheral.adcPin0.$assign        = "PA27";
+ADC121.adcPin0Config.$name               = "ti_driverlib_gpio_GPIOPinGeneric3";
+ADC121.DMA_CHANNEL.srcLength             = "HALF_WORD";
+ADC121.DMA_CHANNEL.dstLength             = "HALF_WORD";
+ADC121.DMA_CHANNEL.addressMode           = "f2b";
+ADC121.DMA_CHANNEL.transferMode          = "FULL_CH_REPEAT_SINGLE";
+ADC121.DMA_CHANNEL.configureTransferSize = true;
+ADC121.DMA_CHANNEL.$name                 = "DMA_CH2";
+ADC121.DMA_CHANNEL.transferSize          = 512;
+ADC121.DMA_CHANNEL.peripheral.$assign    = "DMA_CH2";
+
+ADC122.$name                             = "ADC12_1";
+ADC122.repeatMode                        = true;
+ADC122.trigSrc                           = "DL_ADC12_TRIG_SRC_EVENT";
+ADC122.adcMem0trig                       = "DL_ADC12_TRIGGER_MODE_TRIGGER_NEXT";
+ADC122.enabledInterrupts                 = ["DL_ADC12_INTERRUPT_DMA_DONE"];
+ADC122.configureDMA                      = true;
+ADC122.sampCnt                           = 1;
+ADC122.enabledDMATriggers                = ["DL_ADC12_DMA_MEM0_RESULT_LOADED"];
+ADC122.powerDownMode                     = "DL_ADC12_POWER_DOWN_MODE_MANUAL";
+ADC122.sampleTime0                       = "62.5 ns";
+ADC122.subChanID                         = 2;
+ADC122.adcMem0chansel                    = "DL_ADC12_INPUT_CHAN_1";
+ADC122.DMA_CHANNEL.$name                 = "DMA_CH0";
+ADC122.DMA_CHANNEL.srcLength             = "HALF_WORD";
+ADC122.DMA_CHANNEL.dstLength             = "HALF_WORD";
+ADC122.DMA_CHANNEL.addressMode           = "f2b";
+ADC122.DMA_CHANNEL.configureTransferSize = true;
+ADC122.DMA_CHANNEL.transferMode          = "FULL_CH_REPEAT_SINGLE";
+ADC122.DMA_CHANNEL.transferSize          = 512;
+ADC122.DMA_CHANNEL.peripheral.$assign    = "DMA_CH0";
+ADC122.peripheral.$assign                = "ADC1";
+ADC122.peripheral.adcPin1.$assign        = "PA16";
+ADC122.adcPin1Config.$name               = "ti_driverlib_gpio_GPIOPinGeneric4";
+
+const Board = scripting.addModule("/ti/driverlib/Board", {}, false);
+
+DAC12.dacAmplifier              = "ON";
+DAC12.dacOutputPinEn            = true;
+DAC12.peripheral.$assign        = "DAC0";
+DAC12.peripheral.OutPin.$assign = "PA15";
+DAC12.OutPinConfig.$name        = "ti_driverlib_gpio_GPIOPinGeneric7";
+
+GPIO1.$name                          = "ILI9341";
+GPIO1.associatedPins.create(4);
+GPIO1.associatedPins[0].$name        = "CS";
+GPIO1.associatedPins[0].initialValue = "SET";
+GPIO1.associatedPins[0].assignedPin  = "17";
+GPIO1.associatedPins[0].assignedPort = "PORTB";
+GPIO1.associatedPins[0].pin.$assign  = "PB17";
+GPIO1.associatedPins[1].$name        = "RS";
+GPIO1.associatedPins[1].assignedPort = "PORTB";
+GPIO1.associatedPins[1].assignedPin  = "12";
+GPIO1.associatedPins[1].pin.$assign  = "PB12";
+GPIO1.associatedPins[2].$name        = "RST";
+GPIO1.associatedPins[2].initialValue = "SET";
+GPIO1.associatedPins[2].assignedPort = "PORTB";
+GPIO1.associatedPins[2].assignedPin  = "15";
+GPIO1.associatedPins[2].pin.$assign  = "PB15";
+GPIO1.associatedPins[3].$name        = "LED";
+GPIO1.associatedPins[3].initialValue = "SET";
+GPIO1.associatedPins[3].assignedPort = "PORTB";
+GPIO1.associatedPins[3].assignedPin  = "6";
+GPIO1.associatedPins[3].pin.$assign  = "PB6";
+
+GPIO2.$name                          = "GPIO_SWITCH";
+GPIO2.associatedPins[0].$name        = "tigger";
+GPIO2.associatedPins[0].direction    = "INPUT";
+GPIO2.associatedPins[0].interruptEn  = true;
+GPIO2.associatedPins[0].polarity     = "RISE";
+GPIO2.associatedPins[0].assignedPort = "PORTA";
+GPIO2.associatedPins[0].assignedPin  = "18";
+GPIO2.associatedPins[0].pin.$assign  = "PA18";
+
+GPIO3.$name                         = "GPIO_Encoder";
+GPIO3.associatedPins.create(2);
+GPIO3.associatedPins[0].$name       = "PIN_0";
+GPIO3.associatedPins[0].direction   = "INPUT";
+GPIO3.associatedPins[0].interruptEn = true;
+GPIO3.associatedPins[0].polarity    = "RISE";
+GPIO3.associatedPins[0].pin.$assign = "PB4";
+GPIO3.associatedPins[1].$name       = "PIN_1";
+GPIO3.associatedPins[1].direction   = "INPUT";
+GPIO3.associatedPins[1].polarity    = "RISE";
+GPIO3.associatedPins[1].pin.$assign = "PB1";
+
+GPIO4.$name                          = "Output";
+GPIO4.associatedPins.create(14);
+GPIO4.associatedPins[0].$name        = "ac_dc";
+GPIO4.associatedPins[0].initialValue = "SET";
+GPIO4.associatedPins[0].pin.$assign  = "PA25";
+GPIO4.associatedPins[1].$name        = "CH_A0";
+GPIO4.associatedPins[1].pin.$assign  = "PB24";
+GPIO4.associatedPins[2].$name        = "CH_A1";
+GPIO4.associatedPins[2].pin.$assign  = "PB9";
+GPIO4.associatedPins[3].$name        = "REDUCE_A0";
+GPIO4.associatedPins[3].pin.$assign  = "PA22";
+GPIO4.associatedPins[4].$name        = "REDUCE_A1";
+GPIO4.associatedPins[4].pin.$assign  = "PB18";
+GPIO4.associatedPins[5].$name        = "OPA_A0";
+GPIO4.associatedPins[5].pin.$assign  = "PA24";
+GPIO4.associatedPins[6].$name        = "OPA_A1";
+GPIO4.associatedPins[6].pin.$assign  = "PA17";
+GPIO4.associatedPins[7].$name        = "ac_dc2";
+GPIO4.associatedPins[7].initialValue = "SET";
+GPIO4.associatedPins[7].pin.$assign  = "PB3";
+GPIO4.associatedPins[8].$name        = "CH2_A0";
+GPIO4.associatedPins[8].pin.$assign  = "PA8";
+GPIO4.associatedPins[9].$name        = "CH2_A1";
+GPIO4.associatedPins[9].pin.$assign  = "PB19";
+GPIO4.associatedPins[10].$name       = "REDUCE2_A0";
+GPIO4.associatedPins[10].pin.$assign = "PB20";
+GPIO4.associatedPins[11].$name       = "REDUCE2_A1";
+GPIO4.associatedPins[11].pin.$assign = "PB13";
+GPIO4.associatedPins[12].$name       = "OPA2_A0";
+GPIO4.associatedPins[12].pin.$assign = "PA10";
+GPIO4.associatedPins[13].$name       = "OPA2_A1";
+GPIO4.associatedPins[13].pin.$assign = "PA31";
+
+GPIO5.$name                         = "GPIO_MENU";
+GPIO5.associatedPins.create(3);
+GPIO5.associatedPins[0].$name       = "UP";
+GPIO5.associatedPins[0].direction   = "INPUT";
+GPIO5.associatedPins[0].pin.$assign = "PA12";
+GPIO5.associatedPins[1].$name       = "DOWN";
+GPIO5.associatedPins[1].direction   = "INPUT";
+GPIO5.associatedPins[1].pin.$assign = "PA13";
+GPIO5.associatedPins[2].$name       = "OK";
+GPIO5.associatedPins[2].direction   = "INPUT";
+GPIO5.associatedPins[2].pin.$assign = "PB0";
+
+PWM1.$name                      = "PWM_0";
+PWM1.ccIndex                    = [0];
+PWM1.timerCount                 = 32000;
+PWM1.PWM_CHANNEL_0.$name        = "ti_driverlib_pwm_PWMTimerCC0";
+PWM1.PWM_CHANNEL_0.dutyCycle    = 50;
+PWM1.ccp0PinConfig.$name        = "ti_driverlib_gpio_GPIOPinGeneric5";
+PWM1.peripheral.$assign         = "TIMG6";
+PWM1.peripheral.ccp0Pin.$assign = "PB2";
+
+PWM2.$name                      = "PWM_1";
+PWM2.timerCount                 = 32000;
+PWM2.ccIndex                    = [0];
+PWM2.pwmMode                    = "EDGE_ALIGN_UP";
+PWM2.PWM_CHANNEL_0.$name        = "ti_driverlib_pwm_PWMTimerCC1";
+PWM2.PWM_CHANNEL_0.dutyCycle    = 50;
+PWM2.ccp0PinConfig.$name        = "ti_driverlib_gpio_GPIOPinGeneric6";
+PWM2.peripheral.$assign         = "TIMG7";
+PWM2.peripheral.ccp0Pin.$assign = "PA28";
+
+SPI1.$name                                 = "SPI_0";
+SPI1.enabledDMAEvent1Triggers              = "DL_SPI_DMA_INTERRUPT_RX";
+SPI1.enabledDMAEvent2Triggers              = "DL_SPI_DMA_INTERRUPT_TX";
+SPI1.enabledInterrupts                     = ["DMA_DONE_RX","DMA_DONE_TX"];
+SPI1.chipSelect                            = ["1"];
+SPI1.frameFormat                           = "MOTO3";
+SPI1.targetBitRate                         = 16000000;
+SPI1.calculatedBitRate                     = 1;
+SPI1.enableDMAEvent1                       = false;
+SPI1.enableDMAEvent2                       = false;
+SPI1.sclkPinConfig.$name                   = "ti_driverlib_gpio_GPIOPinGeneric0";
+SPI1.mosiPinConfig.$name                   = "ti_driverlib_gpio_GPIOPinGeneric1";
+SPI1.misoPinConfig.$name                   = "ti_driverlib_gpio_GPIOPinGeneric2";
+SPI1.DMA_CHANNEL_EVENT1.addressMode        = "f2b";
+SPI1.DMA_CHANNEL_EVENT1.srcLength          = "BYTE";
+SPI1.DMA_CHANNEL_EVENT1.dstLength          = "BYTE";
+SPI1.DMA_CHANNEL_EVENT1.$name              = "DMA_CH3";
+SPI1.DMA_CHANNEL_EVENT1.peripheral.$assign = "DMA_CH3";
+SPI1.DMA_CHANNEL_EVENT2.$name              = "DMA_CH1";
+SPI1.DMA_CHANNEL_EVENT2.srcLength          = "BYTE";
+SPI1.DMA_CHANNEL_EVENT2.dstLength          = "BYTE";
+SPI1.DMA_CHANNEL_EVENT2.peripheral.$assign = "DMA_CH1";
+SPI1.peripheral.$assign                    = "SPI1";
+SPI1.peripheral.sclkPin.$assign            = "PB16";
+SPI1.peripheral.mosiPin.$assign            = "PB8";
+SPI1.peripheral.misoPin.$assign            = "PB7";
+
+SYSCTL.forceDefaultClkConfig = true;
+SYSCTL.MFPCLKEn              = true;
+
+TIMER1.$name                       = "TIMER_0";
+TIMER1.timerMode                   = "PERIODIC";
+TIMER1.timerPeriod                 = "1 ms";
+TIMER1.event1PublisherChannel      = 1;
+TIMER1.event1ControllerInterruptEn = ["ZERO_EVENT"];
+TIMER1.peripheral.$assign          = "TIMA0";
+
+TIMER2.$name                       = "TIMER_1";
+TIMER2.timerMode                   = "PERIODIC";
+TIMER2.timerPeriod                 = "1 ms";
+TIMER2.event1PublisherChannel      = 2;
+TIMER2.event1ControllerInterruptEn = ["ZERO_EVENT"];
+TIMER2.peripheral.$assign          = "TIMA1";
+
+TIMER3.$name              = "TIMER_2";
+TIMER3.timerPeriod        = "1 ms";
+TIMER3.timerMode          = "PERIODIC";
+TIMER3.interrupts         = ["ZERO"];
+TIMER3.peripheral.$assign = "TIMG0";
+
+ProjectConfig.genLibCMSIS = true;
+
+/**
+ * Pinmux solution for unlocked pins/peripherals. This ensures that minor changes to the automatic solver in a future
+ * version of the tool will not impact the pinmux you originally saw.  These lines can be completely deleted in order to
+ * re-solve from scratch.
+ */
+Board.peripheral.$suggestSolution          = "DEBUGSS";
+Board.peripheral.swclkPin.$suggestSolution = "PA20";
+Board.peripheral.swdioPin.$suggestSolution = "PA19";
+SYSCTL.peripheral.$suggestSolution         = "SYSCTL";
